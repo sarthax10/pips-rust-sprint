@@ -181,11 +181,12 @@ const html = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: file:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'none'">
-${head}<link rel="stylesheet" href="book.css"><link rel="stylesheet" href="notes.css">${APP_CSS}
+${head}<link rel="stylesheet" href="book.css"><link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="notes.css">${APP_CSS}
 </head>
 <body>
 ${TITLEBAR}
 <script src="book-data.js"></script>
+<script src="book-quiz.js"></script>
 <script src="book.js"></script>
 ${body}
 <div id="notesDock" aria-label="Pip's Notes"><div id="dockGrip" title="Drag to resize"></div><div id="notesRoot"></div></div>
@@ -193,6 +194,7 @@ ${body}
 ${APP_JS}
 <script src="notes.bundle.js"></script>
 <script src="notes-dock.js"></script>
+<script src="reader.js"></script>
 </body>
 </html>
 `;

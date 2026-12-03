@@ -1,7 +1,7 @@
 {
   "name": "pips-rust-sprint",
   "productName": "Pip's Rust Sprint",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "A gamified, illustrated Rust field guide for Windows: quests, XP, the whole Rust Book in its own style, and a Markdown notes app you can pop out next to your editor.",
   "main": "electron/main.js",
   "private": true,

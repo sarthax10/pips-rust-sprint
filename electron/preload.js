@@ -35,5 +35,9 @@ contextBridge.exposeInMainWorld('pipWindow', {
   clip: c => ipcRenderer.send('clip', c),
   onClip: on('clip'),
   openRoute: r => ipcRenderer.send('open-route', r),
-  onNavigate: on('navigate')
+  onNavigate: on('navigate'),
+
+  // the Book's code blocks: run on the Rust Playground (or your own rustc offline), explain compiler errors
+  runRust: req => ipcRenderer.invoke('run-rust', req),
+  explainError: code => ipcRenderer.invoke('rustc-explain', code)
 });

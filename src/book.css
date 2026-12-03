@@ -1,7 +1,7 @@
 /* ---------- The Rust Book, in Pip's style. Colours come from the current room's theme. ---------- */
 /* Reading needs a calm page: the room pattern stays in the guide, but Book pages use plain paper. */
 body.in-book{background-image:none}
-.bk{max-width:74ch;font-size:1.04rem;line-height:1.75}
+.bk{max-width:var(--bk-w,74ch);font-size:var(--bk-fs,1.04rem);line-height:var(--bk-lh,1.75);font-family:var(--bk-font,inherit)}
 .bk>p:first-child::first-letter,.bk>span:first-child:empty+p::first-letter{float:left;font-family:var(--f-display);font-weight:var(--fw);font-size:3.4em;line-height:.85;margin:.06em .1em 0 0;color:var(--rust);text-shadow:2px 2px 0 var(--edge)}
 .bk h1,.bk h2{margin-top:2.4rem}
 .bk h2{position:relative;padding-left:.2em}

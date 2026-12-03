@@ -20,7 +20,12 @@ const BK_CHAPTERS = (() => {
   return out;
 })();
 
-function BOOK_ITEMS() { return BK.map(p => ({ id: 'bk-' + p.slug, xp: BK_XP, book: true })); }
+function BOOK_ITEMS() {
+  const pages = BK.map(p => ({ id: 'bk-' + p.slug, xp: BK_XP, book: true }));
+  // chapter quizzes (src/book-quiz.js) are worth XP too
+  const quiz = typeof BK_QUIZ === 'undefined' ? [] : Object.keys(BK_QUIZ).map(n => ({ id: 'bkq-' + n, xp: BK_QUIZ_XP, book: true }));
+  return pages.concat(quiz);
+}
 function bookRead() { return BK.filter(p => state.done['bk-' + p.slug]).length; }
 function bookChapterOf(p) { return BK_CHAPTERS.find(g => g.pages.includes(p)); }
 

@@ -7,7 +7,7 @@
 ### *A field guide for learning Rust, with snacks.*
 
 From your first `cargo new` to async servers, macros and `unsafe`:<br>
-29 chapters · 181 concepts · 32 quests · 3 bosses · the whole Rust Book · a notes app that pops out next to your editor.
+29 chapters · 181 concepts · 32 quests · 3 bosses · the whole Rust Book with runnable code and quizzes · a notes app that pops out next to your editor.
 
 [![Download for Windows](https://img.shields.io/badge/Download-Windows%20x64-E8957A?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/sarthax10/pips-rust-sprint/releases/latest)
 [![Latest release](https://img.shields.io/github/v/release/sarthax10/pips-rust-sprint?style=for-the-badge&color=E7C66E&label=release)](https://github.com/sarthax10/pips-rust-sprint/releases)
@@ -80,10 +80,25 @@ Nothing to install, and it works offline.
 - Code blocks with **Run** (opens the Rust Playground) and **Copy** buttons.
 - Search across the whole Book, read-time estimates, and **+XP for each page you finish**.
 - Pinch and Pip stand in for Ferris on the “this code doesn't compile” notes.
+- **Run any listing on the page**, or ✎ edit it first and run your version. When it doesn't compile, one click shows the compiler's own explanation of the error.
+- **A “Check yourself” quiz** at the end of every chapter (+15 XP).
+- **Highlights and margin notes** in four colours, collected on the contents page.
+- **Reading settings:** text size, width, spacing, font, paper (Room, Light, Sepia, Night), focus mode and read-aloud. The Book **remembers where you stopped** on every page.
 
 </td>
 </tr>
 </table>
+
+### 🧪 Learn by doing, right on the page
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/images/run-code.png" alt="A listing marked Won't compile, run inside the app: the error E0382 'borrow of moved value', with a button asking what E0382 means"><br><b>Run it, break it, read the error.</b> Code runs on the official Rust Playground, or with your own <code>rustc</code> when you're offline.</td>
+<td width="50%" valign="top"><img src="docs/images/quiz.png" alt="Check yourself, Chapter 4: three multiple-choice questions, one answered correctly with an explanation and one marked Not quite"><br><b>Three quick questions per chapter.</b> Get one wrong and you get a hint to try again; get all three right for +15 XP.</td>
+</tr>
+</table>
+
+<img src="docs/images/reading-settings.png" alt="The reading toolbar (Display, Listen, Focus, Highlights, Keys) with the Display settings open, and a sentence highlighted in green">
 
 ### 📝 Pip’s Notes: read, code and take notes at the same time
 
@@ -119,6 +134,11 @@ Click **Notes** (or press **Ctrl+Shift+N**) and a notes app slides in beside wha
 
 | Keys | What it does |
 |---|---|
+| `←` `→` | Previous / next page in the Book |
+| `T` · `F` · `L` | Reading settings · focus mode · read aloud |
+| `1`–`4` | Highlight the selected text in that colour |
+| `Ctrl+Enter` | Run the code you're editing |
+| `?` | All the Book's shortcuts |
 | `Ctrl+Shift+N` | Show or hide the notes beside the guide |
 | `Ctrl+Alt+N` | Show or hide the notes **window**, from any app |
 | `Ctrl+N` | New note |
@@ -178,6 +198,8 @@ pips-rust-sprint/
 ├── src/                 everything you see
 │   ├── guide.html       the field guide: chapters, concepts, quests, rooms, art
 │   ├── book.js/.css     the Rust Book reader
+│   ├── reader.js/.css   reading settings, highlights, run code, read-aloud
+│   ├── book-quiz.js     the end-of-chapter quizzes
 │   ├── notes/           Pip's Notes source (bundled by esbuild)
 │   ├── notes-dock.js    the notes panel inside the guide, and Clip to notes
 │   └── notes.html       the pop-out notes window

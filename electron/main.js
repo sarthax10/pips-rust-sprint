@@ -1,7 +1,7 @@
 // Pip's Rust Sprint — desktop shell.
 // Two frameless windows: the guide, and Pip's Notes (which can also sit docked inside the guide).
 // Both have pin-on-top and opacity controls in their own title bars.
-const { app, BrowserWindow, ipcMain, shell, screen, Menu, globalShortcut } = require('electron');
+const { app, BrowserWindow, ipcMain, shell, screen, Menu, globalShortcut, net } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { createStore } = require('./notes-store');
@@ -179,6 +179,51 @@ ipcMain.on('set-theme', (_e, vars) => { settings.notesTheme = vars; saveSettings
 ipcMain.handle('get-theme', () => settings.notesTheme || null);
 ipcMain.on('clip', (_e, c) => { if (notesWin && !notesWin.isDestroyed()) { tellNotes('clip', c); notesWin.showInactive(); } });
 ipcMain.on('open-route', (_e, route) => { tellMain('navigate', route); if (win) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); } });
+
+/* ---------- running Book code: the Rust Playground first, your own rustc when offline ---------- */
+const { execFile } = require('child_process');
+const os = require('os');
+function sh(cmd, args, opts) {
+  return new Promise(res => execFile(cmd, args, { timeout: 15000, maxBuffer: 2 << 20, windowsHide: true, ...opts }, (err, stdout, stderr) =>
+    res({ err, stdout: String(stdout || ''), stderr: String(stderr || '') })));
+}
+async function runPlayground(r) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 25000);
+  try {
+    const res = await net.fetch('https://play.rust-lang.org/execute', {
+      method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ channel: 'stable', mode: 'debug', edition: r.edition, crateType: r.crateType, tests: r.tests, code: r.code, backtrace: false })
+    });
+    if (!res.ok) throw new Error('Playground answered ' + res.status);
+    const j = await res.json();
+    return { where: 'playground', ok: !!j.success, stdout: j.stdout || '', stderr: j.stderr || '', exit: j.exitDetail || '' };
+  } finally { clearTimeout(t); }
+}
+async function runLocal(r) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pip-run-')), src = path.join(dir, 'main.rs'), exe = path.join(dir, 'main.exe');
+  try {
+    fs.writeFileSync(src, r.code);
+    const args = ['--edition', r.edition, '--crate-name', 'playground', '-o', exe, src];
+    if (r.tests) args.unshift('--test'); else if (r.crateType === 'lib') args.unshift('--crate-type', 'lib');
+    const c = await sh('rustc', args, { cwd: dir });
+    if (c.err && c.err.code === 'ENOENT') return { where: 'none', ok: false, stdout: '', stderr: 'You seem to be offline, and rustc was not found on this computer, so the code could not run.', exit: '' };
+    if (c.err) return { where: 'local', ok: false, stdout: '', stderr: c.stderr, exit: 'Compile failed' };
+    if (r.crateType === 'lib' && !r.tests) return { where: 'local', ok: true, stdout: '', stderr: c.stderr + 'Compiled fine (this listing has no main function to run).', exit: '' };
+    const x = await sh(exe, [], { cwd: dir, timeout: 10000 });
+    return { where: 'local', ok: !x.err, stdout: x.stdout, stderr: c.stderr + x.stderr, exit: x.err ? (x.err.killed ? 'Stopped after 10 seconds' : 'Exited with status ' + x.err.code) : '' };
+  } finally { try { fs.rmSync(dir, { recursive: true, force: true }); } catch {} }
+}
+ipcMain.handle('run-rust', async (_e, r) => {
+  if (!r || typeof r.code !== 'string' || r.code.length > 100000) throw new Error('bad code');
+  const req = { code: r.code, edition: /^20(15|18|21|24)$/.test(r.edition) ? r.edition : '2024', crateType: r.crateType === 'lib' ? 'lib' : 'bin', tests: !!r.tests };
+  try { return await runPlayground(req); }
+  catch (e) { const out = await runLocal(req); out.note = 'The Playground could not be reached, so this ran with the Rust installed on your computer.'; return out; }
+});
+ipcMain.handle('rustc-explain', async (_e, code) => {
+  if (!/^E\d{4}$/.test(code)) throw new Error('bad error code');
+  const x = await sh('rustc', ['--explain', code]);
+  return x.err ? null : x.stdout;
+});
 
 /* ---------- snapshots for development: PIP_SNAPSHOT=path.png ---------- */
 function logConsole(w) { w.webContents.on('console-message', e => { const m = e.message ?? e; if (e.level === 'error' || e.level === 3) console.log('[page]', m); }); }

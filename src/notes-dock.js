@@ -76,12 +76,17 @@
   });
   addEventListener('scroll', () => { clipBtn.hidden = true; }, { passive: true });
   clipBtn.addEventListener('mousedown', e => e.preventDefault());
-  clipBtn.addEventListener('click', async () => {
-    clipBtn.hidden = true; if (!pending) return;
-    const route = (location.hash.slice(1) || 'start').split('~')[0];
-    const c = { text: pending, route, title: document.title.replace(/ · Pip’s Rust Sprint$/, '') };
+  // Send a quote to the notes (the pop-out window if it's open, otherwise the dock). Also used by the Book's highlights.
+  async function sendClip(text, route) {
+    route = route || (location.hash.slice(1) || 'start').split('~')[0];
+    const c = { text, route, title: document.title.replace(/ · Pip’s Rust Sprint$/, '') };
     if (await api.notesWindowOpen()) api.clip(c);
     else { await dock(true); PipNotes.clip(c); }
+  }
+  window.pipClip = sendClip;
+  clipBtn.addEventListener('click', async () => {
+    clipBtn.hidden = true; if (!pending) return;
+    await sendClip(pending);
     getSelection().removeAllRanges();
   });
 })();

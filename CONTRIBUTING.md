@@ -6,6 +6,7 @@ Thanks for helping Pip and Pinch! 🦀 Every fix helps the next person learning 
 - **Fix a typo or a broken link** in a chapter or resource.
 - **Suggest a better resource** for a concept: a clearer article, video or exercise.
 - **Propose a quest**: a small project that practises one chapter.
+- **Improve a quiz question** in `src/book-quiz.js`. The first option is always the right one; the app shuffles them.
 - **Report a bug**: say what you did, what you expected, and what happened (a screenshot helps).
 
 ## Running it locally
