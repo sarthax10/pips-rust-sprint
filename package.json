@@ -1,0 +1,65 @@
+{
+  "name": "pips-rust-sprint",
+  "productName": "Pip's Rust Sprint",
+  "version": "1.0.0",
+  "description": "A gamified, illustrated Rust field guide for Windows: quests, XP, the whole Rust Book in its own style, and a Markdown notes app you can pop out next to your editor.",
+  "main": "electron/main.js",
+  "private": true,
+  "license": "MIT",
+  "author": "sarthax10",
+  "homepage": "https://github.com/sarthax10/pips-rust-sprint#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sarthax10/pips-rust-sprint.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sarthax10/pips-rust-sprint/issues"
+  },
+  "keywords": [
+    "rust",
+    "learn-rust",
+    "rust-book",
+    "electron",
+    "gamification",
+    "notes",
+    "markdown",
+    "flashcards"
+  ],
+  "scripts": {
+    "build": "node scripts/fonts.js && node scripts/book.js && node scripts/notes.js && node scripts/page.js",
+    "start": "electron .",
+    "dev": "npm run build && electron .",
+    "package": "npm run build && electron-packager . \"Pip's Rust Sprint\" --platform=win32 --arch=x64 --icon=build/icon.ico --out=dist --overwrite --asar --ignore=\"^/dist\" --ignore=\"^/docs\" --ignore=\"^/scripts\" --ignore=\"^/\\.github\" --ignore=\"^/README\\.md\" --ignore=\"^/CONTRIBUTING\\.md\" --ignore=\"^/src/guide\\.html\" --ignore=\"^/src/notes/\" --app-copyright=\"Pip's Rust Sprint contributors\" --win32metadata.CompanyName=\"Pip's Rust Sprint\" --win32metadata.FileDescription=\"Pip's Rust Sprint\"",
+    "release": "npm run package && node scripts/zip.js"
+  },
+  "devDependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-markdown": "^6.5.3",
+    "@codemirror/lang-rust": "^6.0.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/legacy-modes": "^6.5.5",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.2",
+    "@electron/packager": "20.3.0",
+    "@fontsource/abril-fatface": "5.2.5",
+    "@fontsource/bricolage-grotesque": "5.2.6",
+    "@fontsource/cherry-bomb-one": "5.2.5",
+    "@fontsource/dm-serif-display": "5.2.5",
+    "@fontsource/fraunces": "5.2.5",
+    "@fontsource/gaegu": "5.2.5",
+    "@fontsource/gloock": "5.2.5",
+    "@fontsource/jetbrains-mono": "5.2.5",
+    "@fontsource/nunito": "5.2.5",
+    "@fontsource/patrick-hand": "5.2.5",
+    "@fontsource/playfair-display": "5.2.5",
+    "@fontsource/sora": "5.2.5",
+    "@lezer/highlight": "^1.2.5",
+    "codemirror": "^6.0.2",
+    "dompurify": "^3.5.1",
+    "electron": "45.3.4",
+    "esbuild": "^0.28.2",
+    "marked": "^18.4.0"
+  }
+}

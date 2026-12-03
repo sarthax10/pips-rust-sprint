@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: file:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'none'">
+<title>Pip's Notes</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="notes.css">
+<style>
+:root{
+  --paper:#F6EDDC; --card:#FBF3E2; --oat:#E9DABD; --oat2:#E4D5B8;
+  --text:#33261E; --soft:#6B4A33; --edge:#33261E;
+  --rust:#C4714E; --rust-dk:#A85A3B; --mustard:#D9A441; --sticky:#EFD48B;
+  --sage:#A9B78F; --teal:#7FA6A0; --code-bg:#2B221C; --code-fg:#F3E6CF; --link:#A85A3B; --on-rust:#FBF3E2;
+  --f-display:"Cherry Bomb One","Arial Rounded MT Bold",system-ui,sans-serif;
+  --f-body:"Nunito","Segoe UI",system-ui,sans-serif;
+  --f-hand:"Patrick Hand","Segoe Print",cursive;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --fw:400; --h1s:1;
+  --pat:radial-gradient(color-mix(in srgb,var(--rust) 18%,transparent) 1.5px,transparent 1.8px); --pat-size:22px 22px;
+}
+@media (prefers-color-scheme: dark){:root{
+  --paper:#1F1813; --card:#2A211A; --oat:#382B22; --oat2:#433428;
+  --text:#F1E4CC; --soft:#C8B597; --edge:#0C0806;
+  --rust:#D98563; --rust-dk:#E59A78; --sticky:#E6C976; --code-bg:#17110D; --link:#EBA27F; color-scheme:dark}}
+html,body{height:100%;margin:0}
+body{background:var(--paper);overflow:hidden}
+#app{height:100%}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="notes.bundle.js"></script>
+<script src="notes-boot.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+ <defs>
+  <filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+ </defs>
+ <g filter="url(#w)" stroke="#33261E" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Pip-head tile -->
+  <path d="M30 52 Q36 22 76 18 L182 16 Q226 18 234 54 L240 186 Q238 230 196 236 L62 238 Q20 236 16 194 Z" fill="#FBF3E2" stroke-width="11"/>
+  <path d="M22 186 Q24 232 62 234 L196 232 Q234 228 236 188 Q182 210 128 208 Q74 210 22 186Z" fill="#E4D5B8" stroke="none"/>
+  <path d="M30 52 Q36 22 76 18 L182 16 Q226 18 234 54 L240 186 Q238 230 196 236 L62 238 Q20 236 16 194 Z" fill="none" stroke-width="11"/>
+  <!-- legs -->
+  <g fill="none" stroke-width="10">
+   <path d="M78 176 l-26 12 l-6 20"/><path d="M86 190 l-20 18 l-2 14"/>
+   <path d="M178 176 l26 12 l6 20"/><path d="M170 190 l20 18 l2 14"/>
+  </g>
+  <!-- eye stalks -->
+  <path d="M106 128 v-34 M150 128 v-34" stroke-width="10" fill="none"/>
+  <!-- claws -->
+  <path d="M76 150 Q46 140 44 108" stroke-width="10" fill="none"/>
+  <path d="M30 106 Q22 70 50 62 Q72 62 66 84 L50 90 L66 98 Q70 114 50 118 Q34 118 30 106Z" fill="#C4714E" stroke-width="9"/>
+  <path d="M180 150 Q210 140 212 108" stroke-width="10" fill="none"/>
+  <path d="M226 106 Q234 70 206 62 Q184 62 190 84 L206 90 L190 98 Q186 114 206 118 Q222 118 226 106Z" fill="#C4714E" stroke-width="9"/>
+  <!-- body -->
+  <path d="M62 160 Q62 118 128 116 Q194 118 194 160 Q192 198 128 200 Q64 198 62 160Z" fill="#C4714E" stroke-width="11"/>
+  <path d="M70 172 Q128 204 186 172 Q170 196 128 197 Q86 196 70 172Z" fill="#A85A3B" stroke="none"/>
+  <!-- eyes -->
+  <circle cx="106" cy="84" r="20" fill="#FBF3E2" stroke-width="9"/>
+  <circle cx="150" cy="84" r="20" fill="#FBF3E2" stroke-width="9"/>
+  <circle cx="109" cy="87" r="8" fill="#33261E" stroke="none"/>
+  <circle cx="153" cy="87" r="8" fill="#33261E" stroke="none"/>
+  <circle cx="112" cy="83" r="2.6" fill="#FBF3E2" stroke="none"/>
+  <circle cx="156" cy="83" r="2.6" fill="#FBF3E2" stroke="none"/>
+  <!-- brows (Pip's thick brows) -->
+  <path d="M92 56 q12 -8 26 -2" stroke-width="8" fill="none"/>
+  <path d="M138 54 q14 -6 26 2" stroke-width="8" fill="none"/>
+  <!-- face -->
+  <ellipse cx="94" cy="156" rx="9" ry="6" fill="#E89B72" stroke="none"/>
+  <ellipse cx="162" cy="156" rx="9" ry="6" fill="#E89B72" stroke="none"/>
+  <path d="M116 152 q12 12 24 0" stroke-width="8" fill="none"/>
+  <!-- sweat drop, like Pip on the cover -->
+  <path d="M212 26 q12 18 0 26 q-12 -8 0 -26z" fill="#7FA6A0" stroke-width="5"/>
+ </g>
+</svg>
